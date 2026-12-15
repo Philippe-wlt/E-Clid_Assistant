@@ -1,0 +1,38 @@
+name: CI - Tests de non-régression
+
+# Référentiel commun des tests : docs/12-tests-non-regression.md (dépôt E-Clid/e-clid).
+# Ce dépôt contient des pages HTML autonomes : on vérifie à chaque modification
+# qu'elles s'ouvrent dans un navigateur sans erreur (NR-06).
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Test de fumée des pages HTML
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Installer Playwright et Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.52.0
+          npx playwright install --with-deps chromium
+
+      # mariage-invitations.html est une page personnelle, hors périmètre E-Clid.
+      # Elle contient une erreur de syntaxe JavaScript (voir TESTS.md).
+      - name: Ouvrir chaque page HTML
+        run: node tests/smoke.mjs --exclude mariage-invitations.html
