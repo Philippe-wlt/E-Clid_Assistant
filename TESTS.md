@@ -29,9 +29,6 @@ node tests/smoke.mjs
 - [ ] La recherche d'un contrôle affiche sa documentation.
 - [ ] Un bug corrigé est accompagné d'un cas à vérifier ajouté à cette liste.
 
-## Point d'attention
+## Périmètre
 
-`mariage-invitations.html` est une page personnelle, hors périmètre E-Clid : elle est exclue du test.
-Le test a révélé une erreur de syntaxe qui empêche tout son script principal de s'exécuter
-(`.replace(/'/g,'\\'')` dans le bouton « Restaurer » de l'historique des sauvegardes).
-Elle a sa place dans un dépôt dédié plutôt qu'ici.
+Seule `eclid_assistant_2.html` est testée. `mariage-invitations.html` est hors périmètre E-Clid.

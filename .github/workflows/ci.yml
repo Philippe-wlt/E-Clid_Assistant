@@ -32,7 +32,6 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.52.0
           npx playwright install --with-deps chromium
 
-      # mariage-invitations.html est une page personnelle, hors périmètre E-Clid.
-      # Elle contient une erreur de syntaxe JavaScript (voir TESTS.md).
+      # mariage-invitations.html est hors périmètre E-Clid : non testée.
       - name: Ouvrir chaque page HTML
         run: node tests/smoke.mjs --exclude mariage-invitations.html
